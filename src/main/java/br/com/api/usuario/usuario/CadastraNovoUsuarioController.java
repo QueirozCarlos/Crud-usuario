@@ -1,20 +1,21 @@
 package br.com.api.usuario.usuario;
 
+import br.com.api.usuario.exception.UsuarioJaCadastradoException;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class UsuarioController {
+public class CadastraNovoUsuarioController {
 
     private final UsuarioRepository repository;
 
-    public UsuarioController(UsuarioRepository repository) {
+    public CadastraNovoUsuarioController(UsuarioRepository repository) {
         this.repository = repository;
     }
 
-    @PostMapping
+    @PostMapping("usuario")
     public String cria(@RequestBody @Valid NovoUsuarioRequest request){
 
         if (repository.existsByEmailOrCpf(request.getEmail(), request.getCpf())){
@@ -25,6 +26,6 @@ public class UsuarioController {
 
         repository.save(novoUsuario);
 
-        return "Criado com sucesso";
+        return "Usuario Criado com sucesso!";
     }
 }

@@ -23,6 +23,13 @@ public class Usuario {
     @Column(nullable = false, length = 11)
     private String telefone;
 
+    /**
+     * @deprecated uso exclusivo do hibernate
+     */
+    @Deprecated
+    public Usuario() {
+    }
+
     public Usuario(String nome, String email, String cpf, String senha, String telefone) {
         this.nome = nome;
         this.email = email;
@@ -41,5 +48,17 @@ public class Usuario {
                 ", senha='" + senha + '\'' +
                 ", telefone='" + telefone + '\'' +
                 '}';
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getTelefone() {
+        return telefone;
     }
 }

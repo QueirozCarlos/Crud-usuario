@@ -3,10 +3,10 @@ package br.com.api.usuario.usuario;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.validator.constraints.Length;
 import org.hibernate.validator.constraints.br.CPF;
 
-@Getter
 public class NovoUsuarioRequest {
 
     @NotBlank
@@ -28,7 +28,27 @@ public class NovoUsuarioRequest {
         return new Usuario(nome, email, cpf, senha, telefone);
     }
 
-    public boolean nomeNulo() {
-        return this.nome == null || this.nome.equals("");
+    public String getNome() {
+        return nome;
     }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+//    public boolean nomeNulo() {
+//        return this.nome == null || this.nome.equals("");
+//    }
 }
